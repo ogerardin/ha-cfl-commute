@@ -24,24 +24,11 @@ Monitor trains, get disruption alerts, and automate your commuting routine.
 ## Installation
 Choose one of the following methods (easiest first).
 
-### Using HACS (easy method)
-1. Follow this link:   
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ogerardin&repository=ha-cfl-commute&category=integration)
-2. Confirm adding custom repository
-3. Click on "Download" button (bottom right) and confirm
-4. When it's downloaded, you will have a notification in "Settings" that tells you to restart HA. Accept the suggestion and let HA restart
-
-
-### Using HACS (manually adding custom repo)
-
-1. Open HACS
-2. Click on "⋮" (top right), then "Custom repositories"
-3. Fill in as follows:
-   - Repository: `https://github.com/ogerardin/ha-cfl-commute`
-   - Type: 'Integration'
-4. Click "ADD"; after a few seconds the new integration appears under the "New" heading
-5. Click on "⋮" on the corresponding row, then "Download" and confirm
-6. When it's downloaded, you will have a notification in "Settings" that tells you to restart HA. Accept the suggestion and let HA restart
+### HACS / Marketplace catalog
+Since release 1.13.0, this integration is available on the official HACS/Marketplace catalog.
+1. Open HACS/Marketplace and search for "CFL Commute"
+2. Click on "⋮" on the corresponding row, then "Download" and confirm
+3. Accept the suggestion to refresh your browser
 
 ### Manual installation
 1. Copy `custom_components/cfl_commute` to `config/custom_components/`
