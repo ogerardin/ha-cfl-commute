@@ -314,23 +314,24 @@ gh api "repos/adamf83/my-rail-commute/commits?per_page=50&since=<date>" --pagina
   --jq '.[] | .sha[0:7] + " " + (.commit.committer.date|split("T")[0]) + " " + (.commit.message|split("\n")[0])'
 ```
 
-### Last reviewed: 2026-10-13 — nothing worth porting
+### Last reviewed: 2026-12-20 — v1.2.0 (only recorder exclusions ported)
 
-Fork absorbed upstream through **v1.1.7** (2026-09-23). Upstream was at **v1.1.8**
-(2026-10-11). Verdicts for everything new upstream since then:
+Fork absorbed upstream through **v1.1.8** (2026-10-11), plus the recorder
+exclusion fix from v1.2.0 (#223–#225). Upstream is at **v1.2.0** (2026-12-20).
+Verdicts for everything new upstream since 2026-10-13 (v1.1.9 + v1.2.0):
 
 | Upstream change | Verdict |
 |---|---|
-| #178 remove aiohttp from manifest | Already ported (`5469f76`) |
-| #179 config_flow: flag invalid station code | N/A — name-dropdown search with per-step `no_results`, no free-text CRS codes |
-| #190 fix service ordering across midnight | N/A — fork never sorts; HAFAS boards are chronological from "now" (no Darwin 2h look-back). Fork already wraps midnight in `_filter_by_time_window` (api.py) and delay calc |
-| #188 name API product/endpoint in error logs | N/A — upstream has several API products, fork has one |
-| #166 strip whitespace on disruption reasons | N/A — HAFAS supplies no reason strings; fork builds them from direction/delay |
-| #167 jitter on rate-limit throttle | N/A — fork's limiter has no throttle delay (warn + raise) |
-| Delay Repay block (#170–#191, #210) | Not ported — UK compensation-claim feature. CFL has its own ≥60min compensation; a port is a major build, not a sync |
-| Blueprints (#198, #205, #206, #208) | Not adopted — optional feature, would need entity renames |
-| Raw debug services (#211, #212) | Not adopted — optional; `get_historical_raw_data` already covers most debugging |
-| Docs (#194, #196, #197, #207) | N/A — repo-specific |
+| #223/#224/#225 exclude large card-only attributes from recorder | Ported — `_unrecorded_attributes` on summary (`all_trains`, `all_trains_json`) and history reliability (`daily_breakdown`) |
+| #214/#215/#216 favourite trains + setup page | Not ported — optional feature (pin specific departure times); fork already exposes `train_1..N` |
+| #217/#218 operator filter | Not ported — optional; fork filters categories/operators at fetch time in `api.py` |
+| #219 config-flow menu sections | Not ported — cosmetic reorganise of the options form |
+| #226 "leave by" timestamp sensors + blueprint | Not ported — new opt-in feature, depends on a travel-time sensor entity and a blueprint |
+| #227 config-flow save on page submit | N/A — bug in upstream's menu flow (#219); fork has a single options form |
+| #210 delay-repay timer, #211/#212 raw debug services | Unchanged from 2026-10-13 verdicts: UK-only feature / `get_historical_raw_data` covers debugging |
 
-Only revisit the last three rows if the CFL integration grows claim tracking, ships
-blueprints, or needs raw-response debugging.
+Earlier verdicts (2026-10-13, through v1.1.8) still stand: Delay Repay block is
+UK-specific and not ported; blueprints and raw debug services are not adopted;
+#178/#179/#188/#190/#166/#167/#194/#196/#197/#207 were already ported or N/A.
+Only revisit if the integration grows claim tracking, ships blueprints, or needs
+raw-response debugging.

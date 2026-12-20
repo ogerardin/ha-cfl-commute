@@ -181,6 +181,10 @@ class CFLCommuteBaseSensor(CoordinatorEntity, SensorEntity):
 class CFLCommuteSummarySensor(CFLCommuteBaseSensor):
     """Summary sensor showing overall commute status."""
 
+    # Card-only payload: per-train data with calling points can exceed the
+    # recorder's 16KB state-attribute limit, so keep it off history.
+    _unrecorded_attributes = frozenset({"all_trains", "all_trains_json"})
+
     @property
     def name(self) -> str:
         """Return the name of the sensor."""
@@ -510,6 +514,9 @@ class CFLCommuteTrainSensor(CFLCommuteBaseSensor):
 
 class CFLCommuteHistoricalReliabilitySensor(CoordinatorEntity, SensorEntity):
     """Sensor exposing on-time percentage over rolling windows."""
+
+    # Card-only 30-day breakdown; kept on live state, left out of history.
+    _unrecorded_attributes = frozenset({ATTR_DAILY_BREAKDOWN})
 
     def __init__(self, coordinator, commute_name):
         super().__init__(coordinator)

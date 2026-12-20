@@ -144,6 +144,17 @@ class TestHistoricalReliabilitySensor:
         assert ATTR_DAILY_BREAKDOWN in attrs
         assert ATTR_TOTAL_OBSERVATIONS_TODAY in attrs
 
+    def test_excludes_daily_breakdown_from_recorder(self):
+        """Breakdown stays on live state but out of recorder history."""
+        store = _make_stats_store()
+        coordinator = MagicMock()
+        coordinator.stats_store = store
+        sensor = CFLCommuteHistoricalReliabilitySensor(coordinator, "Test")
+        assert CFLCommuteHistoricalReliabilitySensor._unrecorded_attributes == frozenset(
+            {ATTR_DAILY_BREAKDOWN}
+        )
+        assert ATTR_DAILY_BREAKDOWN in sensor.extra_state_attributes
+
     def test_sensor_metadata(self):
         """Sensor has correct name, unique_id, icon, unit."""
         coordinator = MagicMock()

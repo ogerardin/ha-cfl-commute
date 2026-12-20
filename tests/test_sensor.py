@@ -370,6 +370,25 @@ class TestSummaryAllTrainsJson:
         parsed = json.loads(attrs["all_trains_json"])
         assert parsed == attrs["all_trains"]
 
+    def test_summary_excludes_large_attributes_from_recorder(self):
+        """Card-only train payloads stay on live state but out of recorder history."""
+        origin, destination = _make_origin_destination()
+        sensor = CFLCommuteSummarySensor(
+            coordinator=_make_coordinator([_make_departure()]),
+            commute_name="test",
+            origin=origin,
+            destination=destination,
+            num_trains=3,
+            minor_threshold=3,
+            major_threshold=10,
+            severe_threshold=15,
+        )
+        assert CFLCommuteSummarySensor._unrecorded_attributes == frozenset(
+            {"all_trains", "all_trains_json"}
+        )
+        assert "all_trains" in sensor.extra_state_attributes
+        assert "all_trains_json" in sensor.extra_state_attributes
+
 
 class TestNextTrainTrainNumber:
     """Test that NextTrain sensor uses train_number=1 and service_id for product name."""
